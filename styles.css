@@ -1,0 +1,348 @@
+/* Import modern fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* Root variables */
+:root {
+    --color-black-primary: #0a0a0a;
+    --color-black-secondary: #121212;
+    --color-black-tertiary: #1a1a1a;
+    --color-orange-primary: #ff6b35;
+    --color-orange-secondary: #f7931e;
+    --color-orange-glow: rgba(255, 107, 53, 0.3);
+    --color-white: #ffffff;
+    --color-gray-light: #a0a0a0;
+    --color-gray-dark: #2a2a2a;
+    --font-primary: 'Inter', sans-serif;
+    --font-heading: 'Space Grotesk', sans-serif;
+}
+
+/* Global resets and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    background: linear-gradient(135deg, var(--color-black-primary) 0%, var(--color-black-secondary) 100%);
+    color: var(--color-white);
+    overflow-x: hidden;
+}
+
+/* Hide Streamlit branding */
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+header {visibility: hidden;}
+
+/* Main container */
+.stApp {
+    background: linear-gradient(135deg, var(--color-black-primary) 0%, var(--color-black-secondary) 100%);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    background: linear-gradient(135deg, var(--color-white) 0%, var(--color-orange-primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+h2 {
+    font-size: 2.5rem;
+    color: var(--color-white);
+}
+
+h3 {
+    font-size: 1.75rem;
+    color: var(--color-orange-primary);
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--color-gray-light);
+}
+
+/* Glass card effect */
+.glass-card {
+    background: rgba(26, 26, 26, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 107, 53, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+    border-color: rgba(255, 107, 53, 0.3);
+    box-shadow: 0 8px 32px var(--color-orange-glow);
+    transform: translateY(-5px);
+}
+
+/* Buttons */
+.stButton > button {
+    background: linear-gradient(135deg, var(--color-orange-primary) 0%, var(--color-orange-secondary) 100%);
+    color: var(--color-white);
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px var(--color-orange-glow);
+    font-family: var(--font-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.stButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--color-orange-glow);
+}
+
+.stButton > button:active {
+    transform: translateY(0);
+}
+
+/* Secondary button */
+.secondary-btn {
+    background: transparent !important;
+    border: 2px solid var(--color-orange-primary) !important;
+    color: var(--color-orange-primary) !important;
+}
+
+.secondary-btn:hover {
+    background: var(--color-orange-primary) !important;
+    color: var(--color-white) !important;
+}
+
+/* Input fields */
+.stTextInput > div > div > input,
+.stSelectbox > div > div > select,
+.stTextArea > div > div > textarea {
+    background: var(--color-black-tertiary);
+    border: 1px solid var(--color-gray-dark);
+    color: var(--color-white);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-primary);
+    transition: all 0.3s ease;
+}
+
+.stTextInput > div > div > input:focus,
+.stSelectbox > div > div > select:focus,
+.stTextArea > div > div > textarea:focus {
+    border-color: var(--color-orange-primary);
+    box-shadow: 0 0 0 2px var(--color-orange-glow);
+    outline: none;
+}
+
+/* File uploader */
+.stFileUploader {
+    background: var(--color-black-tertiary);
+    border: 2px dashed var(--color-gray-dark);
+    border-radius: 15px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.stFileUploader:hover {
+    border-color: var(--color-orange-primary);
+    background: rgba(255, 107, 53, 0.05);
+}
+
+/* Progress bar */
+.stProgress > div > div > div {
+    background: linear-gradient(90deg, var(--color-orange-primary) 0%, var(--color-orange-secondary) 100%);
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 1rem;
+    background: transparent;
+}
+
+.stTabs [data-baseweb="tab"] {
+    background: var(--color-black-tertiary);
+    border-radius: 10px;
+    color: var(--color-gray-light);
+    border: 1px solid var(--color-gray-dark);
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+}
+
+.stTabs [aria-selected="true"] {
+    background: var(--color-orange-primary);
+    color: var(--color-white);
+    border-color: var(--color-orange-primary);
+}
+
+/* Metrics */
+.stMetric {
+    background: var(--color-black-tertiary);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 1px solid var(--color-gray-dark);
+}
+
+.stMetric label {
+    color: var(--color-gray-light);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.stMetric [data-testid="stMetricValue"] {
+    color: var(--color-orange-primary);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-black-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-orange-primary);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-orange-secondary);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    h2 {
+        font-size: 2rem;
+    }
+    
+    .glass-card {
+        padding: 1.5rem;
+    }
+    
+    .stButton > button {
+        padding: 0.75rem 2rem;
+        font-size: 1rem;
+    }
+}
+
+/* Divider */
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-orange-primary), transparent);
+    margin: 2rem 0;
+}
+
+/* Selectbox dropdown */
+.stSelectbox > div > div > div {
+    background: var(--color-black-tertiary);
+    color: var(--color-white);
+}
+
+/* Success/Error messages */
+.stSuccess {
+    background: rgba(0, 255, 127, 0.1);
+    border-left: 4px solid #00ff7f;
+    color: #00ff7f;
+}
+
+.stError {
+    background: rgba(255, 69, 58, 0.1);
+    border-left: 4px solid #ff453a;
+    color: #ff453a;
+}
+
+/* Info box */
+.stInfo {
+    background: rgba(255, 107, 53, 0.1);
+    border-left: 4px solid var(--color-orange-primary);
+    color: var(--color-orange-primary);
+}
+
+/* Columns spacing */
+.row-widget.stHorizontal {
+    gap: 2rem;
+}
+
+/* Video container */
+video {
+    border-radius: 15px;
+    border: 2px solid var(--color-gray-dark);
+}
+
+/* Badge */
+.badge {
+    display: inline-block;
+    background: var(--color-orange-primary);
+    color: var(--color-white);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Timeline */
+.timeline-item {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 12px;
+    height: 12px;
+    background: var(--color-orange-primary);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px var(--color-orange-glow);
+}
